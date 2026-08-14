@@ -1,0 +1,236 @@
+/* ==========================================================================
+   ABOUT PAGE STYLESHEET (about.css)
+   ========================================================================== */
+
+.about-section {
+  padding: 28px 0 40px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT COLUMN: PHOTO & QUICK INFO CARD
+   -------------------------------------------------------------------------- */
+.about-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 75px;
+}
+
+.about-image-frame {
+  width: 100%;
+  height: 280px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  margin-bottom: 14px;
+}
+
+.about-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: var(--transition);
+}
+
+.about-card:hover .about-image-frame img {
+  transform: scale(1.03);
+}
+
+.about-quick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+.info-label {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.info-value {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: DETAILED BIO & CONTENT BLOCKS
+   -------------------------------------------------------------------------- */
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-intro-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+}
+
+.about-intro-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-intro-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+}
+
+.about-text-p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.about-text-p:last-child {
+  margin-bottom: 0;
+}
+
+.about-text-p strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Content Cards Grid */
+.about-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.about-block-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: var(--transition);
+}
+
+.about-block-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.block-header {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-header-icon {
+  color: var(--accent-cyan);
+  font-family: var(--font-code);
+  font-size: 14px;
+}
+
+/* Interest Pills */
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-item {
+  font-family: var(--font-code);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background-color: rgba(0, 217, 255, 0.08);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  transition: var(--transition);
+}
+
+.pill-item:hover {
+  background-color: var(--accent-cyan);
+  color: #050b14;
+}
+
+/* Strengths Bullet List */
+.strength-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.strength-item {
+  color: var(--text-muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strength-bullet {
+  color: var(--accent-cyan);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN FOR ABOUT PAGE
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-card {
+    position: relative;
+    top: 0;
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .about-image-frame {
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-intro-box, .about-block-card {
+    padding: 16px;
+  }
+
+  .about-intro-title {
+    font-size: 18px;
+  }
+}
